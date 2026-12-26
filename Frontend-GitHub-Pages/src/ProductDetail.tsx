@@ -60,7 +60,7 @@ export default function ProductDetail({product,settings,onBack,assetUrl,apiBase}
     {images.length>1&&<section className="detail-gallery-section"><MediaStack images={images.slice(1)} name={product.name} assetUrl={assetUrl}/></section>}
     {Boolean(product.videoUrls?.length)&&<section className="detail-video-section"><MediaStack videos={product.videoUrls} name={product.name} assetUrl={assetUrl}/></section>}
     <section className="spec-section"><div><p className="eyebrow dark"><span/>PRODUCT DATA</p><h2>產品資料</h2></div><dl>
-      {[["汽車廠牌",product.brand],["車款型號",product.model],["適用年份",product.year||"未指定"],["產品分類／系列",`${product.category}／${product.series}`],["廠商報價 SKU",product.sku||"未提供"],["國際條碼 EAN",product.barcode||"未提供"]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+      {[["汽車廠牌",product.brand],["車款型號",product.model],["適用年份",product.year||"未指定"],["產品分類／系列",`${product.category}／${product.series}`],["貨品編號",product.sku||"未提供"],["國際條碼 EAN",product.barcode||"未提供"]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
     </dl></section>
     <section className="detail-cta"><h2>需要完整產品清單？</h2><p>下載最新品項總覽，或聯絡我們取得經銷合作資料。</p><div>{apiBase&&settings.catalogAvailable&&<a className="button primary" href={`${apiBase}/api/catalog`} target="_blank" rel="noreferrer">查看品項總覽 PDF <ArrowIcon /></a>}<a className="button outline-dark" href={mailto}>聯絡業務</a></div></section>
   </main>;

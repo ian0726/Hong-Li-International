@@ -49,7 +49,7 @@ export default function App() {
   const [series, setSeries] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [products, setProducts] = useState<Product[]>(API_BASE ? [] : seedProducts);
-  const [settings,setSettings] = useState<InquirySettings>({email:"sales@ianautostore.com",subject:"我想購買",body:DEFAULT_INQUIRY_BODY});
+  const [settings,setSettings] = useState<InquirySettings>({email:"skyguide69@yahoo.com.tw",subject:"我想購買",body:DEFAULT_INQUIRY_BODY});
   const [loadError,setLoadError] = useState("");
   const [loading,setLoading] = useState(Boolean(API_BASE));
   const [reload,setReload] = useState(0);

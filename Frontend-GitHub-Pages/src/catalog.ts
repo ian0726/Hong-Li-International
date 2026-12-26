@@ -28,7 +28,7 @@ export function inquiryLink(settings:InquirySettings, product?:Product) {
     const details:[string,string][]=[
       ["購買品項",product.name],["商品分類",product.category],["商品系列",product.series],
       ["汽車廠牌",product.brand],["車款",product.model],["年份",product.year||"未指定"],
-      ["廠商報價 SKU",product.sku||"未提供"],["國際條碼 EAN",product.barcode||"未提供"],
+      ["貨品編號",product.sku||"未提供"],["國際條碼 EAN",product.barcode||"未提供"],
     ];
     if(product.category==="雨刷") details.push(
       ["安裝位置",product.wiperSpec?.position||"未設定"],["雨刷尺寸",product.wiperSpec?.size||"未設定"],

@@ -1,3 +1,4 @@
+import { publicCatalogResponse } from "../lib/public-catalog-cache";
 import handler from "vinext/server/app-router-entry";
 import { imageResponse } from "../lib/image-resolver";
 import { displayImages } from "../lib/image-source";
@@ -5,7 +6,7 @@ import { displayImages } from "../lib/image-source";
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   DB: unknown;
-  BUCKET: unknown;
+  BUCKET: Parameters<typeof publicCatalogResponse>[1];
 }
 
 interface ExecutionContext {
@@ -52,7 +53,7 @@ const worker = {
       return withPublicCors(new Response(null, { status: 204 }));
     }
 
-    const response = await handler.fetch(request, env, ctx);
+    const response = await publicCatalogResponse(request,env.BUCKET,()=>handler.fetch(request,env,ctx));
     if (publicApi && (request.method === "GET" || request.method === "HEAD")) {
       if(request.method==="GET" && request.headers.get("Origin")==="https://ian0726.github.io" && response.ok && response.headers.get("content-type")?.includes("application/json")) {
         const data=displayImages(await response.json(),url.origin);

@@ -99,7 +99,19 @@ function normalizeImageUrl(rawUrl:string) {
   return rawUrl;
 }
 
-export async function ensureDatabase() {
+let databaseReady:Promise<void>|undefined;
+export function ensureDatabase():Promise<void> {
+  if(!databaseReady)databaseReady=initializeDatabase().catch(error=>{databaseReady=undefined;throw error;});
+  return databaseReady;
+}
+async function initializeDatabase() {
+  // The deployed schema already has app_meta. Never scan the catalog on ordinary requests.
+  const ready=await runtime.DB.prepare("SELECT value FROM app_meta WHERE key='schema_ready_readfix_v1'").first().catch((error:unknown)=>{if(String(error).includes("no such table: app_meta"))return null;throw error;});
+  if(ready)return;
+  await initializeLegacyDatabase();
+  await runtime.DB.prepare("INSERT OR IGNORE INTO app_meta(key,value) VALUES('schema_ready_readfix_v1','done')").run();
+}
+async function initializeLegacyDatabase() {
   if (!runtime.DB) throw new Error("資料庫尚未連線");
   await runtime.DB.batch([
     runtime.DB.prepare(`CREATE TABLE IF NOT EXISTS products (

@@ -1,7 +1,7 @@
 import { requireAdmin, unauthorized } from "../../../lib/admin-auth";
 import { ensureDatabase, runtime } from "../../../lib/product-store";
 
-const DEFAULT_CONTACT_EMAIL = "sales@ianautostore.com";
+const DEFAULT_CONTACT_EMAIL = "skyguide69@yahoo.com.tw";
 const DEFAULT_INQUIRY_SUBJECT = "我想購買";
 const DEFAULT_INQUIRY_BODY = `姓名：
 
