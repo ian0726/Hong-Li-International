@@ -539,3 +539,9 @@ details.admin-panel > summary:hover .collapse-indicator { border-color:#f36b16; 
 .connector-images { display:grid; gap:12px; min-width:0; }
 .connector-images img { display:block; width:100%; max-width:100%; height:auto; }
 .connector-images:empty { display:none; }
+
+@media (max-width:680px) {
+  .hero-copy { padding-inline:24px; }
+  .hero-actions { width:100%; margin-inline:auto; }
+  .hero-actions > .button { width:100%; justify-content:center; }
+}
